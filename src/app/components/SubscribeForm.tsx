@@ -42,7 +42,7 @@ const SubscribeForm = () => {
         <button type="submit">Subscribe</button>
       </form>
       {message && <p>{message}</p>}
-      {error && <p>{error}</p>}
+      {error && <p className="error">{error}</p>}
     </div>
   );
 };

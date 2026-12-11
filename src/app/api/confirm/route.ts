@@ -22,10 +22,18 @@ export async function GET(request: Request) {
   }
 
   // Update user status in Resend audience to subscribed using the contact ID
-  await resend.contacts.update({
+  const { error } = await resend.contacts.update({
     email,
     unsubscribed: false,
   });
+  if (error) {
+    return NextResponse.json(
+      {
+        error: "Could not confirm subscription. See the logs for details.",
+      },
+      { status: 400 },
+    );
+  }
 
   return NextResponse.json({ message: "Email confirmed successfully" });
 }

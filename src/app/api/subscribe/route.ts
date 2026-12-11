@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { encrypt } from "@/app/lib/crypto";
 import { Resend } from "resend";
+import { encrypt } from "@/app/lib/crypto";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   const { email } = await request.json();
 
   // Add to audience as unsubscribed
-  const { data, error } = await resend.contacts.create({
+  const { error } = await resend.contacts.create({
     email,
     unsubscribed: true,
     segments: [{ id: process.env.RESEND_SEGMENT_ID! }],
@@ -29,13 +29,13 @@ export async function POST(request: Request) {
   const confirmationLink = `${process.env.NEXT_PUBLIC_APP_URL}/confirm?token=${encodeURIComponent(token)}`;
 
   // Send confirmation email
-  const { error } = await resend.emails.send({
+  const { error: sendError } = await resend.emails.send({
     from: process.env.RESEND_SEND_FROM_EMAIL as string,
     to: email,
     subject: "Confirm your subscription",
     html: `<p>Please click <a href="${confirmationLink}">here</a> to confirm your subscription.</p>`,
   });
-  if (error) {
+  if (sendError) {
     return NextResponse.json(
       {
         error: "Could not send email. See the logs for details.",
