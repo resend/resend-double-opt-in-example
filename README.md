@@ -19,7 +19,7 @@ cp .env.example .env
 ```
 
 > [!NOTE]
-> `SECRET_PASSPHRASE` is a string of your choosing. Make it unique and complex.
+> `SECRET_PASSPHRASE` is used to encrypt and authenticate confirmation tokens. It is required and must be at least 32 characters. Make it unique and complex.
 >
 > Generate a new secret passphrase in your `.env` file by running: `npm run generate-secret`
 

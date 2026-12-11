@@ -12,11 +12,23 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Token is required" }, { status: 400 });
   }
 
-  const decryptedToken = decrypt(token);
-  const [email, timestamp] = decryptedToken.split(":");
+  let decryptedToken: string;
+  try {
+    decryptedToken = decrypt(token);
+  } catch {
+    return NextResponse.json({ error: "Invalid token" }, { status: 404 });
+  }
+
+  // Split on the last colon, the timestamp never contains one
+  const separator = decryptedToken.lastIndexOf(":");
+  const email = decryptedToken.slice(0, separator);
+  const timestamp = Number(decryptedToken.slice(separator + 1));
+  if (separator < 1 || !Number.isFinite(timestamp)) {
+    return NextResponse.json({ error: "Invalid token" }, { status: 404 });
+  }
 
   // Check if the token is expired (e.g., after 24 hours)
-  const tokenAge = Date.now() - Number.parseInt(timestamp);
+  const tokenAge = Date.now() - timestamp;
   if (tokenAge > 24 * 60 * 60 * 1000) {
     return NextResponse.json({ error: "Token has expired" }, { status: 400 });
   }

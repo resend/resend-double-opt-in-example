@@ -5,7 +5,10 @@ import { encrypt } from "@/app/lib/crypto";
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
-  const { email } = await request.json();
+  const body = await request.json();
+  const email = String(body.email ?? "")
+    .trim()
+    .toLowerCase();
 
   // Add to audience as unsubscribed
   const { error } = await resend.contacts.create({
