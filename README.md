@@ -1,6 +1,6 @@
 # Resend with Double Opt-In
 
-This is a simple example of how to use Resend with double opt-in for an Segment. It uses the [Next.js App Router](https://nextjs.org/docs/app) and [Resend](https://resend.com) Segments.
+This is a simple example of how to use Resend with double opt-in for a Segment. It uses the [Next.js App Router](https://nextjs.org/docs/app) and [Resend](https://resend.com) Segments.
 
 ## Prerequisites
 
